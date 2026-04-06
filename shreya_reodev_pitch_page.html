@@ -1,0 +1,221 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.page { font-family: 'DM Sans', sans-serif; color: var(--color-text-primary); max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+.hero { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; padding-bottom: 2rem; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 2rem; }
+.hero-left h1 { font-family: 'DM Serif Display', serif; font-size: 40px; font-weight: 400; line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 0.5rem; }
+.hero-left h1 em { font-style: italic; color: #0F6E56; }
+.tagline { font-size: 14px; color: var(--color-text-secondary); font-weight: 300; line-height: 1.6; max-width: 420px; margin-bottom: 1.2rem; }
+.contact-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-pill { font-size: 12px; padding: 4px 10px; border-radius: 20px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); background: var(--color-background-secondary); text-decoration: none; }
+.contact-pill.li { border-color: #9FE1CB; color: #0F6E56; background: #E1F5EE; }
+.avatar { width: 78px; height: 78px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 24px; color: #0F6E56; flex-shrink: 0; border: 0.5px solid #9FE1CB; }
+
+.section-label { font-size: 10px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; color: #0F6E56; margin-bottom: 1rem; }
+
+.opener { background: #E1F5EE; border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 2rem; border: 0.5px solid #9FE1CB; }
+.opener p { font-size: 15px; line-height: 1.7; color: #085041; }
+.opener p strong { font-weight: 500; }
+
+.fit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+.fit-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; border: 0.5px solid var(--color-border-tertiary); }
+.fit-reo { font-size: 11px; font-weight: 500; color: #1D9E75; letter-spacing: 0.5px; margin-bottom: 6px; text-transform: uppercase; }
+.fit-me { font-size: 13px; color: var(--color-text-primary); font-weight: 500; margin-bottom: 4px; }
+.fit-proof { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+.stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 2rem; }
+.stat-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem; text-align: center; }
+.stat-number { font-family: 'DM Serif Display', serif; font-size: 26px; color: #0F6E56; display: block; line-height: 1; margin-bottom: 4px; }
+.stat-label { font-size: 11px; color: var(--color-text-secondary); line-height: 1.4; }
+
+.divider { height: 0.5px; background: var(--color-border-tertiary); margin: 2rem 0; }
+
+.edge-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+.edge-item { display: flex; gap: 12px; align-items: flex-start; }
+.edge-dot { width: 6px; height: 6px; border-radius: 50%; background: #1D9E75; margin-top: 7px; flex-shrink: 0; }
+.edge-text { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+.edge-text strong { color: var(--color-text-primary); font-weight: 500; }
+
+.xp-block { margin-bottom: 2rem; }
+.xp-item { display: grid; grid-template-columns: 3px 1fr; gap: 16px; padding-bottom: 1.25rem; }
+.xp-item:last-child { padding-bottom: 0; }
+.xp-line { background: #9FE1CB; border-radius: 2px; margin-top: 4px; }
+.xp-role { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.xp-company { font-size: 12px; color: #1D9E75; margin-bottom: 6px; }
+.xp-desc { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
+
+.trait-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+.trait-pill { font-size: 12px; padding: 5px 12px; border-radius: 20px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); color: var(--color-text-secondary); }
+.trait-pill.active { background: #E1F5EE; border-color: #9FE1CB; color: #085041; }
+
+.cta-block { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1.5rem; text-align: center; border: 0.5px solid var(--color-border-tertiary); }
+.cta-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--color-text-primary); margin-bottom: 0.5rem; }
+.cta-sub { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; max-width: 460px; margin: 0 auto 1rem; }
+.cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.cta-btn { display: inline-block; background: #1D9E75; color: white; font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 20px; text-decoration: none; }
+.cta-btn.ghost { background: transparent; color: #0F6E56; border: 0.5px solid #9FE1CB; }
+
+@media (max-width: 560px) {
+  .hero { grid-template-columns: 1fr; } .avatar { display: none; }
+  .fit-grid { grid-template-columns: 1fr; } .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-left">
+      <h1>Shreya Gupta<br><em>Your first AE.</em></h1>
+      <p class="tagline">5 years in customer-facing B2B sales · MSc Management, University of Warwick · Based in Bengaluru, ready to build from day one</p>
+      <div class="contact-row">
+        <span class="contact-pill">+91 92058 62140</span>
+        <a class="contact-pill" href="mailto:shreyawarwick@gmail.com">shreyawarwick@gmail.com</a>
+        <span class="contact-pill">Bengaluru, India</span>
+        <a class="contact-pill li" href="https://www.linkedin.com/in/shreya-gupta626" target="_blank">LinkedIn: Shreya Gupta</a>
+      </div>
+    </div>
+    <div class="avatar">SG</div>
+  </div>
+
+  <div class="opener">
+    <p>Reo.Dev is selling to US & EU DevTool companies — CROs, VP Sales, AEs — people who are skeptical by default and buy on trust. <strong>That trust has to be built by someone who knows how to communicate across cultures, handle complex objections, and close without a playbook.</strong> That's exactly what I've been doing for 5 years. I want to be the person who builds your sales engine.</p>
+  </div>
+
+  <div class="section-label">How I map to what you need</div>
+  <div class="fit-grid">
+    <div class="fit-card">
+      <div class="fit-reo">Reo.Dev needs</div>
+      <div class="fit-me">First AE — build the process</div>
+      <div class="fit-proof">At Masters' Union I designed the full enquiry-to-enrolment pipeline from scratch, cutting the cycle from 20 to 15 days with zero prior template.</div>
+    </div>
+    <div class="fit-card">
+      <div class="fit-reo">Reo.Dev needs</div>
+      <div class="fit-me">US/EU buyer fluency</div>
+      <div class="fit-proof">A year at Warwick — collaborating with British, European & American peers daily — shaped how I write outreach, run discovery, and build rapport with Western buyers.</div>
+    </div>
+    <div class="fit-card">
+      <div class="fit-reo">Reo.Dev needs</div>
+      <div class="fit-me">Founder mindset, not manager</div>
+      <div class="fit-proof">Every role I've had was hands-on — I counselled clients, closed deals, mentored teams, and tracked KPIs simultaneously. I don't wait to be told what to do.</div>
+    </div>
+    <div class="fit-card">
+      <div class="fit-reo">Reo.Dev needs</div>
+      <div class="fit-me">Consultative, relationship-led selling</div>
+      <div class="fit-proof">At IDP, I converted 30 students per intake through trust-based advising — not scripts. 100% visa approval. INR 14Cr in loan closures. 3 university MoUs closed.</div>
+    </div>
+    <div class="fit-card">
+      <div class="fit-reo">Reo.Dev needs</div>
+      <div class="fit-me">Product-informed seller</div>
+      <div class="fit-proof">MSc projects in financial analysis, UK Education sector strategy, and L'Oréal digital review trained me to synthesise market signals and feed them into strategy — exactly what you want from your AE.</div>
+    </div>
+    <div class="fit-card">
+      <div class="fit-reo">Reo.Dev needs</div>
+      <div class="fit-me">High ownership, low ego</div>
+      <div class="fit-proof">I've pivoted to corporate gifting during COVID to save 30% revenue, trained junior hires, and managed cross-functional teams — all without being asked twice.</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-number">5yr</span>
+      <span class="stat-label">Sales & client-facing experience</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">Visa approval rate — 0 rejections</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">25%</span>
+      <span class="stat-label">Time-to-hire cut at Masters' Union</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">₹14Cr</span>
+      <span class="stat-label">Education loans closed at IDP</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">Why I'll thrive at Reo.Dev specifically</div>
+  <div class="edge-list">
+    <div class="edge-item">
+      <div class="edge-dot"></div>
+      <div class="edge-text"><strong>Your customers are in the US and EU — I've lived and worked there.</strong> Most candidates applying from India haven't. A year at Warwick taught me how decisions get made, how trust gets built, and what "no" actually means in a Western sales context.</div>
+    </div>
+    <div class="edge-item">
+      <div class="edge-dot"></div>
+      <div class="edge-text"><strong>You're a category creator — you need someone who can explain the why, not just the what.</strong> I've spent my career selling things people didn't know they needed: study abroad, career pivots, institutional partnerships. I know how to make the intangible feel urgent and real.</div>
+    </div>
+    <div class="edge-item">
+      <div class="edge-dot"></div>
+      <div class="edge-text"><strong>You want someone with a long-term view.</strong> I'm not here for a stepping stone. I want to grow into this company over years — and the founding team background of Achintya, Gaurav & Piyush tells me this is a place where that's possible.</div>
+    </div>
+    <div class="edge-item">
+      <div class="edge-dot"></div>
+      <div class="edge-text"><strong>I bring structured thinking to ambiguous problems.</strong> McKinsey Forward Program, a Masters with distinction-level projects, and cross-industry experience mean I can move from customer conversation → insight → action fast — which is what early-stage sales demands.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="xp-block">
+    <div class="section-label">Where I've built this</div>
+    <div class="xp-item">
+      <div class="xp-line"></div>
+      <div>
+        <div class="xp-role">Program Manager — Masters' Union</div>
+        <div class="xp-company">May 2023 – Dec 2023 · Gurugram</div>
+        <div class="xp-desc">Built & led end-to-end sales pipeline for 3 consecutive intakes. Drove Big4 partnerships, cut time-to-hire 25%, shortened sales cycle 20→15 days. Consulted 12+ prospects daily.</div>
+      </div>
+    </div>
+    <div class="xp-item">
+      <div class="xp-line"></div>
+      <div>
+        <div class="xp-role">Education Consultant (AU, NZ & UK) — IDP Education</div>
+        <div class="xp-company">Feb 2022 – May 2023 · Agra</div>
+        <div class="xp-desc">100% visa approval rate across 30 students/intake. INR 14Cr in loan conversions. Negotiated 3 MoUs. Mentored 4 junior hires. Sustained app's #1 national ranking through data-driven acquisition.</div>
+      </div>
+    </div>
+    <div class="xp-item">
+      <div class="xp-line"></div>
+      <div>
+        <div class="xp-role">Business Operations Associate — Decathlon</div>
+        <div class="xp-company">Apr 2021 – Nov 2021 · Agra</div>
+        <div class="xp-desc">Improved CSAT to 85%, drove 5.6% cluster sales growth. Pivoted to corporate gifting during COVID — recovered 30% monthly revenue independently.</div>
+      </div>
+    </div>
+    <div class="xp-item">
+      <div class="xp-line"></div>
+      <div>
+        <div class="xp-role">MSc Management — University of Warwick</div>
+        <div class="xp-company">Sept 2024 – Sept 2025 · UK · Merit + Warwick Award</div>
+        <div class="xp-desc">Sustainable Finance (Solvay Brussels). International Student Ambassador. Strategy projects: L'Oréal digital review, UK Education sector study, multi-company financial analysis. McKinsey Forward Program.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">The Reo.Dev team values — here's my honest self-assessment</div>
+  <div class="trait-row">
+    <span class="trait-pill active">Works hard, grows fast</span>
+    <span class="trait-pill active">Cares deeply about quality</span>
+    <span class="trait-pill active">Executes fast</span>
+    <span class="trait-pill active">Hands-on, not just managing</span>
+    <span class="trait-pill active">Low ego, high humility</span>
+    <span class="trait-pill active">Fails, learns, keeps going</span>
+    <span class="trait-pill active">Long-term career view</span>
+  </div>
+
+  <div class="cta-block">
+    <div class="cta-title">I want to be part of building Reo.Dev.</div>
+    <p class="cta-sub">Not just to fill the AE seat — but to help shape how the company sells, what the market hears, and where the product goes next. I'd love 20 minutes with the team.</p>
+    <div class="cta-row">
+      <a class="cta-btn" href="mailto:shreyawarwick@gmail.com">shreyawarwick@gmail.com</a>
+      <a class="cta-btn ghost" href="https://www.linkedin.com/in/shreya-gupta626" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+
+</div>
